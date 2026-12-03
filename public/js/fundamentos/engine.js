@@ -45,6 +45,15 @@ export const ACTORS = {
   qa:           { n: "Ambiente de QA", k: "server", p: [9.4, 7.4], c: 0xa78bfa },
   lab_marca:    { n: "Entorno de pruebas de la marca", k: "server", p: [2.6, 4.4], c: 0xfbbf24 },
   lab_term:     { n: "Laboratorio de terminales", k: "server", p: [-9.6, -4.6], c: 0x39a9ff },
+  // rc.1.66 · Bloque 2 (Arquitectura del Emisor): piezas del core y servicios del emisor.
+  autorizador:  { n: "Autorizador", k: "server", p: [10.2, 0], c: 0x18d17e },
+  tarjetas:     { n: "Gestión de tarjetas", k: "desk", p: [14.2, -3], c: 0x9fd0ff },
+  cuentas:      { n: "Cuentas y saldos", k: "safe", p: [14.2, 0.4], c: 0xf7d21c },
+  parametros:   { n: "Parámetros y productos", k: "book", p: [14.2, 3.8], c: 0xf5f8fc },
+  batch:        { n: "Procesos batch", k: "server", p: [11.6, -6.4], c: 0x7c93b5 },
+  api:          { n: "API del banco", k: "server", p: [12.2, 6.2], c: 0x22d3ee },
+  tsp:          { n: "Proveedor de tokens (TSP)", k: "safe", p: [2.8, 4.8], c: 0xc084fc },
+  fabrica:      { n: "Fábrica de tarjetas", k: "bank-s", p: [13, -5.6], c: 0xfb923c },
 };
 
 const KIND_GLYPH = { person: "🧑", shop: "🏪", device: "▣", atm: "🏧", laptop: "💻", phone: "📱", sign: "▦", bank: "🏦", "bank-s": "🏢", server: "🖥️", tower: "🗼", tower2: "🗼", hub: "⇄", safe: "🔒", book: "📕", desk: "🗂️" };

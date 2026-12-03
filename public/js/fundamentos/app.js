@@ -1,6 +1,6 @@
 /* OSC Payment Academy · rc.1.63 · Fundamentos y Arquitectura — pantalla (Ciudad + Lección). */
-import { World, ACTORS, PACKET } from "./engine.js?v=4.0.0-rc1.63";
-import { BLOQUES, INDICE, LECCIONES } from "./lecciones.js?v=4.0.0-rc1.63";
+import { World, ACTORS, PACKET } from "./engine.js?v=4.0.0-rc1.66";
+import { BLOQUES, INDICE, LECCIONES } from "./lecciones.js?v=4.0.0-rc1.66";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -113,6 +113,7 @@ function prepare(upto) {
   // Reconstruye la escena hasta antes del paso `upto` (actores visibles y posiciones), sin animar.
   const L = current.L;
   world.clearPackets(); world.reset(L.actores);
+  if (L.pos) Object.entries(L.pos).forEach(([id, to]) => (world.s.pos[id] = to.slice())); // rc.1.66 · posiciones propias de la lección
   for (let i = 0; i < upto; i++) {
     const p = L.pasos[i];
     if (p.s) world.show(p.s); if (p.x) world.hide(p.x);

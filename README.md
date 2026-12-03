@@ -1,4 +1,6 @@
-# OSC Payment Academy — v4.0.0-rc.1.65
+# OSC Payment Academy — v4.0.0-rc.1.66
+
+Bloque 2 de Fundamentos (Arquitectura del Emisor): 8 escenas nuevas (2.1 a 2.8) y sus videos narrados. Ver RELEASE_NOTES_v4.0.0-rc.1.66.md.
 
 Bloque 1 de Fundamentos completo en video: lecciones 1.1 a 1.7. Ver RELEASE_NOTES_v4.0.0-rc.1.65.md.
 

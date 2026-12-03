@@ -1,0 +1,22 @@
+OSC Payment Academy · v4.0.0-rc.1.66 · Bloque 2 de Fundamentos (escenas y videos)
+=================================================================================
+
+Sobre rc.1.65 (ya subida). Total ~62 MB, dividido en 5 tandas para GitHub web.
+
+SUBIR A GITHUB (Upload files) · EN ORDEN, UN COMMIT POR TANDA
+  Descomprimir cada zip, entrar a la carpeta «rc.1.66-tanda-N» y arrastrar su contenido a GitHub.
+  Subir las carpetas descomprimidas, nunca el .zip.
+  Tanda 1: videos 2.1 y 2.2
+  Tanda 2: videos 2.3 y 2.4
+  Tanda 3: videos 2.5 y 2.6
+  Tanda 4: videos 2.7 y 2.8
+  Tanda 5: código (public/js, public/*.html, src) + README, package.json, notas  ← SIEMPRE LA ÚLTIMA
+  Los videos van primero para que los botones aparezcan recién cuando todo está arriba.
+
+SIN MIGRACIÓN · SIN HABILITACIONES NUEVAS
+
+PRUEBA RÁPIDA
+  - Fundamentos y Arquitectura → Ciudad: el Bloque 2 (Emisor) ya no dice «En preparación».
+  - Abrir 2.1 y Reproducir: la solicitud entra al autorizador y recorre HSM, tarjetas, cuentas, parámetros y motor.
+  - «🎬 Ver la lección en video» en 2.1 a 2.8; «🎬 Videos de Fundamentos 15» en el encabezado.
+  - Si se ve la escena vieja o «En preparación», recargar con Ctrl + F5.

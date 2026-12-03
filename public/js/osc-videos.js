@@ -32,7 +32,23 @@ const OSC_VIDEOS = [
   { id: "fundamentos-1-6", grupo: "fundamentos", leccion: "1.6", titulo: "1.6 · Ecosistema ampliado: PSP, gateways, PayFacs, wallets, fintechs y switches", duracion: "2:56",
     src: "/media/videos/fundamentos-1-6.mp4", poster: "/media/videos/fundamentos-1-6-poster.jpg", subtitulos: null },
   { id: "fundamentos-1-7", grupo: "fundamentos", leccion: "1.7", titulo: "1.7 · Flujo end-to-end: de la captura a la liquidación", duracion: "2:39",
-    src: "/media/videos/fundamentos-1-7.mp4", poster: "/media/videos/fundamentos-1-7-poster.jpg", subtitulos: null }
+    src: "/media/videos/fundamentos-1-7.mp4", poster: "/media/videos/fundamentos-1-7-poster.jpg", subtitulos: null },
+  { id: "fundamentos-2-1", grupo: "fundamentos", leccion: "2.1", titulo: "2.1 · Procesamiento emisor: saldos, límites y reglas", duracion: "2:42",
+    src: "/media/videos/fundamentos-2-1.mp4", poster: "/media/videos/fundamentos-2-1-poster.jpg", subtitulos: null },
+  { id: "fundamentos-2-2", grupo: "fundamentos", leccion: "2.2", titulo: "2.2 · Arquitectura de mensajería (ISO 8583)", duracion: "2:46",
+    src: "/media/videos/fundamentos-2-2.mp4", poster: "/media/videos/fundamentos-2-2-poster.jpg", subtitulos: null },
+  { id: "fundamentos-2-3", grupo: "fundamentos", leccion: "2.3", titulo: "2.3 · Tokenización y billeteras digitales", duracion: "2:25",
+    src: "/media/videos/fundamentos-2-3.mp4", poster: "/media/videos/fundamentos-2-3-poster.jpg", subtitulos: null },
+  { id: "fundamentos-2-4", grupo: "fundamentos", leccion: "2.4", titulo: "2.4 · Motores de riesgo y prevención", duracion: "2:28",
+    src: "/media/videos/fundamentos-2-4.mp4", poster: "/media/videos/fundamentos-2-4-poster.jpg", subtitulos: null },
+  { id: "fundamentos-2-5", grupo: "fundamentos", leccion: "2.5", titulo: "2.5 · Ciclo de vida de una tarjeta", duracion: "2:46",
+    src: "/media/videos/fundamentos-2-5.mp4", poster: "/media/videos/fundamentos-2-5-poster.jpg", subtitulos: null },
+  { id: "fundamentos-2-6", grupo: "fundamentos", leccion: "2.6", titulo: "2.6 · Arquitectura funcional del core de tarjetas", duracion: "2:42",
+    src: "/media/videos/fundamentos-2-6.mp4", poster: "/media/videos/fundamentos-2-6-poster.jpg", subtitulos: null },
+  { id: "fundamentos-2-7", grupo: "fundamentos", leccion: "2.7", titulo: "2.7 · Procesamiento batch vs tiempo real", duracion: "2:17",
+    src: "/media/videos/fundamentos-2-7.mp4", poster: "/media/videos/fundamentos-2-7-poster.jpg", subtitulos: null },
+  { id: "fundamentos-2-8", grupo: "fundamentos", leccion: "2.8", titulo: "2.8 · Modelos de integración: APIs, mensajería y archivos", duracion: "2:35",
+    src: "/media/videos/fundamentos-2-8.mp4", poster: "/media/videos/fundamentos-2-8-poster.jpg", subtitulos: null }
 ];
 const OSC_VIDEO_GROUPS = { pos: "Videos del POS", fundamentos: "Videos de Fundamentos" };
 
