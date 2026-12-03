@@ -66,7 +66,27 @@ const OSC_VIDEOS = [
   { id: "fundamentos-3-8", grupo: "fundamentos", leccion: "3.8", titulo: "3.8 · Marketplaces y split payments", duracion: "2:11",
     src: "/media/videos/fundamentos-3-8.mp4", poster: "/media/videos/fundamentos-3-8-poster.jpg", subtitulos: null },
   { id: "fundamentos-3-9", grupo: "fundamentos", leccion: "3.9", titulo: "3.9 · Arquitectura omnicanal de aceptación", duracion: "2:15",
-    src: "/media/videos/fundamentos-3-9.mp4", poster: "/media/videos/fundamentos-3-9-poster.jpg", subtitulos: null }
+    src: "/media/videos/fundamentos-3-9.mp4", poster: "/media/videos/fundamentos-3-9-poster.jpg", subtitulos: null },
+  { id: "fundamentos-4-1", grupo: "fundamentos", leccion: "4.1", titulo: "4.1 · PCI DSS y cifrado de extremo a extremo", duracion: "2:42",
+    src: "/media/videos/fundamentos-4-1.mp4", poster: "/media/videos/fundamentos-4-1-poster.jpg", subtitulos: null },
+  { id: "fundamentos-4-2", grupo: "fundamentos", leccion: "4.2", titulo: "4.2 · EMV (chip y PIN) y 3-D Secure 2", duracion: "2:38",
+    src: "/media/videos/fundamentos-4-2.mp4", poster: "/media/videos/fundamentos-4-2-poster.jpg", subtitulos: null },
+  { id: "fundamentos-4-3", grupo: "fundamentos", leccion: "4.3", titulo: "4.3 · Disputas y contracargos", duracion: "3:20",
+    src: "/media/videos/fundamentos-4-3.mp4", poster: "/media/videos/fundamentos-4-3-poster.jpg", subtitulos: null },
+  { id: "fundamentos-4-4", grupo: "fundamentos", leccion: "4.4", titulo: "4.4 · Tasas e intercambio", duracion: "2:28",
+    src: "/media/videos/fundamentos-4-4.mp4", poster: "/media/videos/fundamentos-4-4-poster.jpg", subtitulos: null },
+  { id: "fundamentos-4-5", grupo: "fundamentos", leccion: "4.5", titulo: "4.5 · HSM y administración de llaves criptográficas", duracion: "2:19",
+    src: "/media/videos/fundamentos-4-5.mp4", poster: "/media/videos/fundamentos-4-5-poster.jpg", subtitulos: null },
+  { id: "fundamentos-4-6", grupo: "fundamentos", leccion: "4.6", titulo: "4.6 · PCI PIN Security y protección de información sensible", duracion: "2:08",
+    src: "/media/videos/fundamentos-4-6.mp4", poster: "/media/videos/fundamentos-4-6-poster.jpg", subtitulos: null },
+  { id: "fundamentos-4-7", grupo: "fundamentos", leccion: "4.7", titulo: "4.7 · Principales tipologías de fraude", duracion: "2:24",
+    src: "/media/videos/fundamentos-4-7.mp4", poster: "/media/videos/fundamentos-4-7-poster.jpg", subtitulos: null },
+  { id: "fundamentos-4-8", grupo: "fundamentos", leccion: "4.8", titulo: "4.8 · Interpretación de mensajes ISO 8583 y troubleshooting", duracion: "3:09",
+    src: "/media/videos/fundamentos-4-8.mp4", poster: "/media/videos/fundamentos-4-8-poster.jpg", subtitulos: null },
+  { id: "fundamentos-4-9", grupo: "fundamentos", leccion: "4.9", titulo: "4.9 · Compensación y liquidación desde la tecnología", duracion: "2:19",
+    src: "/media/videos/fundamentos-4-9.mp4", poster: "/media/videos/fundamentos-4-9-poster.jpg", subtitulos: null },
+  { id: "fundamentos-4-10", grupo: "fundamentos", leccion: "4.10", titulo: "4.10 · Certificaciones y homologaciones", duracion: "2:28",
+    src: "/media/videos/fundamentos-4-10.mp4", poster: "/media/videos/fundamentos-4-10-poster.jpg", subtitulos: null }
 ];
 const OSC_VIDEO_GROUPS = { pos: "Videos del POS", fundamentos: "Videos de Fundamentos" };
 

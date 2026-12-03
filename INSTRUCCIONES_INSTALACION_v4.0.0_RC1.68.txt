@@ -1,0 +1,21 @@
+OSC Payment Academy · v4.0.0-rc.1.68 · Bloque 4 de Fundamentos en video
+=======================================================================
+
+Sobre rc.1.67 (ya subida). Total ~83 MB, dividido en 6 tandas para GitHub web.
+
+SUBIR A GITHUB (Upload files) · EN ORDEN, UN COMMIT POR TANDA
+  Descomprimir cada zip, entrar a la carpeta «rc.1.68-tanda-N» y arrastrar su contenido a GitHub.
+  Subir las carpetas descomprimidas, nunca el .zip.
+  Tanda 1: videos 4.1 y 4.2
+  Tanda 2: videos 4.3 y 4.4
+  Tanda 3: videos 4.5 y 4.6
+  Tanda 4: videos 4.7 y 4.8
+  Tanda 5: videos 4.9 y 4.10
+  Tanda 6: código (public/js, public/*.html, src) + README, package.json, notas  ← SIEMPRE LA ÚLTIMA
+
+SIN MIGRACIÓN · SIN HABILITACIONES NUEVAS
+
+PRUEBA RÁPIDA
+  - Fundamentos y Arquitectura → «🎬 Videos de Fundamentos 34».
+  - Abrir 4.3: «🎬 Ver la lección en video · 3:20».
+  - Si se ve la versión vieja, recargar con Ctrl + F5.
