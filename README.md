@@ -1,4 +1,6 @@
-# OSC Payment Academy — v4.0.0-rc.1.63
+# OSC Payment Academy — v4.0.0-rc.1.64
+
+Videos narrados de Fundamentos y Arquitectura: lecciones 1.1 y 1.2 (botón «Ver la lección en video» y lista «🎬 Videos de Fundamentos»). Ver RELEASE_NOTES_v4.0.0-rc.1.64.md.
 
 Nuevo módulo «Fundamentos y Arquitectura» (Aprendizaje): Ciudad de Pagos en 3D con 17 lecciones animadas (Bloques 1 y 4), modo 2D automático, autoevaluación y progreso por alumno. Ver RELEASE_NOTES_v4.0.0-rc.1.63.md.
 

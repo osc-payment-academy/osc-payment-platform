@@ -28,6 +28,12 @@ function allowed(v) {
 async function loadProgress() {
   try { const r = await fetch("/api/fundamentos/progress", { cache: "no-store" }); if (r.ok) progress = (await r.json()).lessons || {}; } catch (_) {}
 }
+/* rc.1.64 · Video narrado de la lección (catálogo en js/osc-videos.js). Mirarlo al 90 % marca la lección como vista. */
+const videoOf = (id) => (window.OSCVideos ? window.OSCVideos.list.find((v) => v.grupo === "fundamentos" && v.leccion === id) : null);
+window.addEventListener("osc-video-watched", (e) => {
+  const les = e.detail && e.detail.leccion;
+  if (les && LECCIONES[les] && !(progress[les] && progress[les].viewed)) save(les, "viewed");
+});
 function save(lesson, action, score) {
   const p = progress[lesson] || (progress[lesson] = {});
   if (action === "viewed") p.viewed = true;
@@ -86,11 +92,13 @@ function openLesson(id) {
       <div class="btns"><button id="bPlay" class="primary">▶ Reproducir</button><button id="bNext">Siguiente ›</button><button id="bRe" title="Repetir">↺</button></div>
       <label class="chk"><input type="checkbox" id="bStep"> Paso a paso</label>
       <label class="chk">Velocidad <select id="bSpeed"><option value="0.75">Lenta</option><option value="1" selected>Normal</option><option value="1.4">Rápida</option></select></label>
+      ${videoOf(id) ? `<button class="vidbtn" id="bVideo"><img src="${videoOf(id).poster}" alt="" loading="lazy"><span><b>🎬 Ver la lección en video</b><small>Narrada · ${esc(videoOf(id).duracion)} · a tu ritmo</small></span></button>` : ""}
     </div>
     <div class="sec narr"><div class="stepno" id="stepNo">Paso 0 de ${n}</div><p id="narr">Tocá ▶ Reproducir. Podés tocar cualquier edificio para ver su ficha.</p></div>
     <div class="sec"><ol class="steps" id="steps">${L.pasos.map((p, i) => `<li><button data-step="${i}">${esc(stepLabel(p.n))}</button></li>`).join("")}</ol></div>
     <div id="after"></div>`;
   $("#bPlay").onclick = () => (playing ? pause() : play());
+  if ($("#bVideo")) $("#bVideo").onclick = () => { pause(); window.OSCVideos.open(videoOf(id).id); };
   $("#bNext").onclick = () => { if (waitNext) { const w = waitNext; waitNext = null; w(); } else if (!playing) { playFrom(Math.min(idx, n - 1), true); } };
   $("#bRe").onclick = () => playFrom(0, false);
   $("#bStep").onchange = (e) => (stepMode = e.target.checked);

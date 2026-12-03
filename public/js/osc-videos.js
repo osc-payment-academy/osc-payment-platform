@@ -1,9 +1,11 @@
-/* rc.1.61 · Videos de ayuda. rc.1.62 · Listas por pantalla (POS).
+/* rc.1.61 · Videos de ayuda. rc.1.62 · Listas por pantalla (POS). rc.1.64 · Videos de Fundamentos (campo leccion).
    Para sumar un video: agregar una entrada a OSC_VIDEOS, copiar los archivos a public/media/videos/
    y agregar el id en VIDEO_IDS de src/index.js (el servidor solo acepta ids conocidos).
    grupo     → "inicio" (botón del banner del Dashboard) o el nombre de una lista (p. ej. "pos").
                En la página, la lista aparece donde haya un elemento <span data-osc-videos="pos"></span>.
    bienvenida:true → se abre solo en el primer ingreso al Dashboard (uno solo a la vez).
+   leccion   → (grupo "fundamentos") id de la lección de Fundamentos; la lección muestra el botón «Ver en video»
+               y, al mirarlo al 90 %, queda marcada como vista.
    El orden de la lista es el orden de este arreglo. */
 const OSC_VIDEOS = [
   { id: "plataforma", grupo: "inicio", titulo: "Recorrido de la plataforma", duracion: "1:50",
@@ -16,9 +18,13 @@ const OSC_VIDEOS = [
   { id: "pos-credito-chip-rechazada", grupo: "pos", titulo: "Compra de crédito con chip · rechazada", duracion: "2:21",
     src: "/media/videos/pos-credito-chip-rechazada.mp4", poster: "/media/videos/pos-credito-chip-rechazada-poster.jpg", subtitulos: null },
   { id: "pos-qr", grupo: "pos", titulo: "Compra con QR", duracion: "2:06",
-    src: "/media/videos/pos-qr.mp4", poster: "/media/videos/pos-qr-poster.jpg", subtitulos: null }
+    src: "/media/videos/pos-qr.mp4", poster: "/media/videos/pos-qr-poster.jpg", subtitulos: null },
+  { id: "fundamentos-1-1", grupo: "fundamentos", leccion: "1.1", titulo: "1.1 · Los actores de un pago con tarjeta", duracion: "3:22",
+    src: "/media/videos/fundamentos-1-1.mp4", poster: "/media/videos/fundamentos-1-1-poster.jpg", subtitulos: null },
+  { id: "fundamentos-1-2", grupo: "fundamentos", leccion: "1.2", titulo: "1.2 · Modelo de 3 partes vs 4 partes", duracion: "3:21",
+    src: "/media/videos/fundamentos-1-2.mp4", poster: "/media/videos/fundamentos-1-2-poster.jpg", subtitulos: null }
 ];
-const OSC_VIDEO_GROUPS = { pos: "Videos del POS" };
+const OSC_VIDEO_GROUPS = { pos: "Videos del POS", fundamentos: "Videos de Fundamentos" };
 
 (function () {
   const css = `
@@ -57,7 +63,10 @@ button.osc-video-list-btn.osc-video-list-btn:hover{background:#12355a}.osc-video
     video.addEventListener("play", () => { const v = getV(); if (!sent["p" + v.id]) { sent["p" + v.id] = 1; post(v.id, "play"); } });
     video.addEventListener("timeupdate", () => {
       const v = getV();
-      if (!sent["w" + v.id] && video.duration && video.currentTime / video.duration >= 0.9) { sent["w" + v.id] = 1; post(v.id, "watched90"); if (onDone) onDone(v); }
+      if (!sent["w" + v.id] && video.duration && video.currentTime / video.duration >= 0.9) {
+        sent["w" + v.id] = 1; post(v.id, "watched90"); if (onDone) onDone(v);
+        window.dispatchEvent(new CustomEvent("osc-video-watched", { detail: { id: v.id, leccion: v.leccion || null } }));
+      }
     });
   }
   function shell(m, close) {
@@ -107,7 +116,7 @@ button.osc-video-list-btn.osc-video-list-btn:hover{background:#12355a}.osc-video
       <div class="osc-video-head"><div><h2>${OSC_VIDEO_GROUPS[grupo] || "Videos"}</h2><p class="osc-video-now"></p></div>
       <button class="osc-video-close" type="button" aria-label="Cerrar">✕</button></div>
       <div class="osc-video-body"><div>${videoTag(cur)}<div class="osc-video-foot"><span class="osc-video-msg">Al terminar, sigue el próximo video de la lista.</span></div></div>
-      <div class="osc-video-items">${vids.map((v, i) => `<button type="button" class="osc-video-item" data-id="${v.id}"><img src="${v.poster}" alt="" loading="lazy"><span><b>${i + 1}. ${v.titulo}</b><small>${v.duracion} <i data-seen="${v.id}"></i></small></span></button>`).join("")}</div></div></div>`;
+      <div class="osc-video-items">${vids.map((v, i) => `<button type="button" class="osc-video-item" data-id="${v.id}"><img src="${v.poster}" alt="" loading="lazy"><span><b>${v.leccion ? "" : i + 1 + ". "}${v.titulo}</b><small>${v.duracion} <i data-seen="${v.id}"></i></small></span></button>`).join("")}</div></div></div>`;
     document.body.appendChild(m);
     const video = m.querySelector("video");
     const mark = (id) => { const el = m.querySelector(`[data-seen="${id}"]`); if (el) el.textContent = "· ✓ visto"; };

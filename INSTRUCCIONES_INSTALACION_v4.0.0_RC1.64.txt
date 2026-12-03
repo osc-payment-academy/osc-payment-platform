@@ -1,0 +1,21 @@
+OSC Payment Academy · v4.0.0-rc.1.64 · Videos narrados de Fundamentos
+=====================================================================
+
+Sobre rc.1.63 (ya subida). Paquete de ~22 MB: 2 videos de ~10,5 MB (debajo del límite de 25 MB por archivo de GitHub y de Cloudflare).
+
+SUBIR A GITHUB (Upload files)
+  Descomprimir el zip «incremental» y arrastrar a GitHub las carpetas «public» y «src» y los archivos sueltos
+  (README.md, package.json, RELEASE_NOTES_…md, INSTRUCCIONES_…txt). Commit changes.
+  Si GitHub rechaza la tanda por tamaño: subir primero public/media/videos y después el resto.
+
+SIN MIGRACIÓN
+  Usa la tabla user_video_views de rc.1.61. No hay que habilitar nada nuevo: el video aparece
+  dentro del módulo «Fundamentos y Arquitectura» para quien ya lo tiene habilitado.
+
+PRUEBA RÁPIDA
+  - Fundamentos y Arquitectura → arriba a la derecha: «🎬 Videos de Fundamentos 2».
+  - Abrir la lección 1.1: debajo de Reproducir aparece «🎬 Ver la lección en video · 3:22».
+  - Tocarlo: abre el video; se puede adelantar y retroceder.
+  - Con un alumno nuevo: mirar el video hasta el final → en la Ciudad de Pagos la 1.1 pasa a ◐ (vista).
+  - Uso de licencias: aparece «Video: Fundamentos · 1.1 …».
+  - La lección 1.3 no muestra el botón (todavía no tiene video).
