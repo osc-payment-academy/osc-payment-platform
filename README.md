@@ -1,4 +1,6 @@
-# OSC Payment Academy — v4.0.0-rc.1.64
+# OSC Payment Academy — v4.0.0-rc.1.65
+
+Bloque 1 de Fundamentos completo en video: lecciones 1.1 a 1.7. Ver RELEASE_NOTES_v4.0.0-rc.1.65.md.
 
 Videos narrados de Fundamentos y Arquitectura: lecciones 1.1 y 1.2 (botón «Ver la lección en video» y lista «🎬 Videos de Fundamentos»). Ver RELEASE_NOTES_v4.0.0-rc.1.64.md.
 

@@ -1,0 +1,16 @@
+OSC Payment Academy · v4.0.0-rc.1.65 · Bloque 1 de Fundamentos en video
+=======================================================================
+
+Sobre rc.1.64 (ya subida). Paquete de ~44 MB: 5 videos de 8 a 10 MB (cada uno debajo del límite de 25 MB).
+
+SUBIR A GITHUB (Upload files)
+  Descomprimir el zip «incremental» y arrastrar a GitHub las carpetas «public» y «src» y los archivos sueltos
+  (README.md, package.json, RELEASE_NOTES_…md, INSTRUCCIONES_…txt). Commit changes.
+  Si GitHub rechaza la tanda por tamaño: subir primero public/media/videos (en dos tandas si hace falta) y después el resto.
+
+SIN MIGRACIÓN · SIN HABILITACIONES NUEVAS
+
+PRUEBA RÁPIDA
+  - Fundamentos y Arquitectura → arriba a la derecha: «🎬 Videos de Fundamentos 7».
+  - Abrir 1.3 y 1.7: aparece «🎬 Ver la lección en video»; el video se ve y se puede adelantar.
+  - Las lecciones del Bloque 4 no muestran el botón (todavía no tienen video).

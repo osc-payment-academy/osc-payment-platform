@@ -22,7 +22,17 @@ const OSC_VIDEOS = [
   { id: "fundamentos-1-1", grupo: "fundamentos", leccion: "1.1", titulo: "1.1 · Los actores de un pago con tarjeta", duracion: "3:22",
     src: "/media/videos/fundamentos-1-1.mp4", poster: "/media/videos/fundamentos-1-1-poster.jpg", subtitulos: null },
   { id: "fundamentos-1-2", grupo: "fundamentos", leccion: "1.2", titulo: "1.2 · Modelo de 3 partes vs 4 partes", duracion: "3:21",
-    src: "/media/videos/fundamentos-1-2.mp4", poster: "/media/videos/fundamentos-1-2-poster.jpg", subtitulos: null }
+    src: "/media/videos/fundamentos-1-2.mp4", poster: "/media/videos/fundamentos-1-2-poster.jpg", subtitulos: null },
+  { id: "fundamentos-1-3", grupo: "fundamentos", leccion: "1.3", titulo: "1.3 · Ciclo de vida: autorización, compensación y liquidación", duracion: "2:52",
+    src: "/media/videos/fundamentos-1-3.mp4", poster: "/media/videos/fundamentos-1-3-poster.jpg", subtitulos: null },
+  { id: "fundamentos-1-4", grupo: "fundamentos", leccion: "1.4", titulo: "1.4 · Cómo funcionan las redes Visa y Mastercard", duracion: "2:59",
+    src: "/media/videos/fundamentos-1-4.mp4", poster: "/media/videos/fundamentos-1-4-poster.jpg", subtitulos: null },
+  { id: "fundamentos-1-5", grupo: "fundamentos", leccion: "1.5", titulo: "1.5 · Tipos de transacción: presente y no presente", duracion: "2:45",
+    src: "/media/videos/fundamentos-1-5.mp4", poster: "/media/videos/fundamentos-1-5-poster.jpg", subtitulos: null },
+  { id: "fundamentos-1-6", grupo: "fundamentos", leccion: "1.6", titulo: "1.6 · Ecosistema ampliado: PSP, gateways, PayFacs, wallets, fintechs y switches", duracion: "2:56",
+    src: "/media/videos/fundamentos-1-6.mp4", poster: "/media/videos/fundamentos-1-6-poster.jpg", subtitulos: null },
+  { id: "fundamentos-1-7", grupo: "fundamentos", leccion: "1.7", titulo: "1.7 · Flujo end-to-end: de la captura a la liquidación", duracion: "2:39",
+    src: "/media/videos/fundamentos-1-7.mp4", poster: "/media/videos/fundamentos-1-7-poster.jpg", subtitulos: null }
 ];
 const OSC_VIDEO_GROUPS = { pos: "Videos del POS", fundamentos: "Videos de Fundamentos" };
 
