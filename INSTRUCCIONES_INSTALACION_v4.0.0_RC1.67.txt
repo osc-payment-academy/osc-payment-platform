@@ -1,0 +1,22 @@
+OSC Payment Academy · v4.0.0-rc.1.67 · Bloque 3 de Fundamentos (escenas y videos)
+==================================================================================
+
+Sobre rc.1.66 (ya subida). Total ~66 MB, dividido en 6 tandas para GitHub web.
+
+SUBIR A GITHUB (Upload files) · EN ORDEN, UN COMMIT POR TANDA
+  Descomprimir cada zip, entrar a la carpeta «rc.1.67-tanda-N» y arrastrar su contenido a GitHub.
+  Subir las carpetas descomprimidas, nunca el .zip.
+  Tanda 1: videos 3.1 y 3.2
+  Tanda 2: videos 3.3 y 3.4
+  Tanda 3: videos 3.5 y 3.6
+  Tanda 4: videos 3.7 y 3.8
+  Tanda 5: video 3.9
+  Tanda 6: código (public/js, public/*.html, src) + README, package.json, notas  ← SIEMPRE LA ÚLTIMA
+
+SIN MIGRACIÓN · SIN HABILITACIONES NUEVAS
+
+PRUEBA RÁPIDA
+  - Fundamentos y Arquitectura → Ciudad: ninguna lección dice «En preparación».
+  - Abrir 3.3 y Reproducir: el enrutador elige entre Visa, Mastercard y el switch nacional.
+  - «🎬 Ver la lección en video» en 3.1 a 3.9; «🎬 Videos de Fundamentos 24» en el encabezado.
+  - Si se ve la versión vieja, recargar con Ctrl + F5.

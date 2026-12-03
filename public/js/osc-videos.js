@@ -48,7 +48,25 @@ const OSC_VIDEOS = [
   { id: "fundamentos-2-7", grupo: "fundamentos", leccion: "2.7", titulo: "2.7 · Procesamiento batch vs tiempo real", duracion: "2:17",
     src: "/media/videos/fundamentos-2-7.mp4", poster: "/media/videos/fundamentos-2-7-poster.jpg", subtitulos: null },
   { id: "fundamentos-2-8", grupo: "fundamentos", leccion: "2.8", titulo: "2.8 · Modelos de integración: APIs, mensajería y archivos", duracion: "2:35",
-    src: "/media/videos/fundamentos-2-8.mp4", poster: "/media/videos/fundamentos-2-8-poster.jpg", subtitulos: null }
+    src: "/media/videos/fundamentos-2-8.mp4", poster: "/media/videos/fundamentos-2-8-poster.jpg", subtitulos: null },
+  { id: "fundamentos-3-1", grupo: "fundamentos", leccion: "3.1", titulo: "3.1 · Onboarding de comercios", duracion: "2:44",
+    src: "/media/videos/fundamentos-3-1.mp4", poster: "/media/videos/fundamentos-3-1-poster.jpg", subtitulos: null },
+  { id: "fundamentos-3-2", grupo: "fundamentos", leccion: "3.2", titulo: "3.2 · Terminales y canales: POS, mPOS, NFC", duracion: "2:40",
+    src: "/media/videos/fundamentos-3-2.mp4", poster: "/media/videos/fundamentos-3-2-poster.jpg", subtitulos: null },
+  { id: "fundamentos-3-3", grupo: "fundamentos", leccion: "3.3", titulo: "3.3 · Enrutamiento de transacciones y smart routing", duracion: "2:34",
+    src: "/media/videos/fundamentos-3-3.mp4", poster: "/media/videos/fundamentos-3-3-poster.jpg", subtitulos: null },
+  { id: "fundamentos-3-4", grupo: "fundamentos", leccion: "3.4", titulo: "3.4 · Procesamiento por API (e-commerce) y recurrentes", duracion: "2:31",
+    src: "/media/videos/fundamentos-3-4.mp4", poster: "/media/videos/fundamentos-3-4-poster.jpg", subtitulos: null },
+  { id: "fundamentos-3-5", grupo: "fundamentos", leccion: "3.5", titulo: "3.5 · Payment Facilitators (PayFac) y PSPs", duracion: "2:18",
+    src: "/media/videos/fundamentos-3-5.mp4", poster: "/media/videos/fundamentos-3-5-poster.jpg", subtitulos: null },
+  { id: "fundamentos-3-6", grupo: "fundamentos", leccion: "3.6", titulo: "3.6 · Procesamiento nacional e internacional", duracion: "2:21",
+    src: "/media/videos/fundamentos-3-6.mp4", poster: "/media/videos/fundamentos-3-6-poster.jpg", subtitulos: null },
+  { id: "fundamentos-3-7", grupo: "fundamentos", leccion: "3.7", titulo: "3.7 · Pagos QR y wallets digitales", duracion: "2:09",
+    src: "/media/videos/fundamentos-3-7.mp4", poster: "/media/videos/fundamentos-3-7-poster.jpg", subtitulos: null },
+  { id: "fundamentos-3-8", grupo: "fundamentos", leccion: "3.8", titulo: "3.8 · Marketplaces y split payments", duracion: "2:11",
+    src: "/media/videos/fundamentos-3-8.mp4", poster: "/media/videos/fundamentos-3-8-poster.jpg", subtitulos: null },
+  { id: "fundamentos-3-9", grupo: "fundamentos", leccion: "3.9", titulo: "3.9 · Arquitectura omnicanal de aceptación", duracion: "2:15",
+    src: "/media/videos/fundamentos-3-9.mp4", poster: "/media/videos/fundamentos-3-9-poster.jpg", subtitulos: null }
 ];
 const OSC_VIDEO_GROUPS = { pos: "Videos del POS", fundamentos: "Videos de Fundamentos" };
 

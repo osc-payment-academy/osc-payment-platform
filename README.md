@@ -1,4 +1,6 @@
-# OSC Payment Academy — v4.0.0-rc.1.66
+# OSC Payment Academy — v4.0.0-rc.1.67
+
+Bloque 3 de Fundamentos (Arquitectura del Adquirente): 9 escenas nuevas (3.1 a 3.9) y sus videos. Las 34 lecciones del módulo quedan completas. Ver RELEASE_NOTES_v4.0.0-rc.1.67.md.
 
 Bloque 2 de Fundamentos (Arquitectura del Emisor): 8 escenas nuevas (2.1 a 2.8) y sus videos narrados. Ver RELEASE_NOTES_v4.0.0-rc.1.66.md.
 

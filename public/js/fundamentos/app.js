@@ -1,6 +1,6 @@
 /* OSC Payment Academy · rc.1.63 · Fundamentos y Arquitectura — pantalla (Ciudad + Lección). */
-import { World, ACTORS, PACKET } from "./engine.js?v=4.0.0-rc1.66";
-import { BLOQUES, INDICE, LECCIONES } from "./lecciones.js?v=4.0.0-rc1.66";
+import { World, ACTORS, PACKET } from "./engine.js?v=4.0.0-rc1.67";
+import { BLOQUES, INDICE, LECCIONES } from "./lecciones.js?v=4.0.0-rc1.67";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

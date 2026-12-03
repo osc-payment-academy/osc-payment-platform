@@ -54,6 +54,19 @@ export const ACTORS = {
   api:          { n: "API del banco", k: "server", p: [12.2, 6.2], c: 0x22d3ee },
   tsp:          { n: "Proveedor de tokens (TSP)", k: "safe", p: [2.8, 4.8], c: 0xc084fc },
   fabrica:      { n: "Fábrica de tarjetas", k: "bank-s", p: [13, -5.6], c: 0xfb923c },
+  // rc.1.67 · Bloque 3 (Arquitectura del Adquirente).
+  afiliacion:   { n: "Alta de comercios", k: "desk", p: [-16.4, 3.6], c: 0x2fd3c4 },
+  tms:          { n: "Gestión de terminales (TMS)", k: "server", p: [-16.4, 7.2], c: 0x39a9ff },
+  mpos:         { n: "mPOS (lector + celular)", k: "device", p: [-16.4, -0.4], c: 0x60a5fa },
+  softpos:      { n: "Celular como terminal (SoftPOS)", k: "phone", p: [-16.4, -3.4], c: 0x22d3ee },
+  router:       { n: "Enrutador del adquirente", k: "server", p: [-3.2, 0], c: 0xfbbf24 },
+  dc2:          { n: "Centro de datos alterno", k: "server", p: [-3.6, -6.4], c: 0x7c93b5 },
+  vault_pg:     { n: "Bóveda de tokens del gateway", k: "safe", p: [-13, -9.2], c: 0xc084fc },
+  submerc:      { n: "Submercados / vendedores", k: "shop", p: [-13.6, 10.6], c: 0xfb923c },
+  emisor_ext:   { n: "Emisor extranjero", k: "bank", p: [6, -8.6], c: 0x9b8cff },
+  transfer:     { n: "Red de pagos inmediatos", k: "hub", p: [0, 9.6], c: 0x34d399 },
+  marketplace:  { n: "Marketplace", k: "bank-s", p: [-16.4, -6.8], c: 0xf472b6 },
+  omni:         { n: "Plataforma única de pagos", k: "server", p: [-9.2, 4.4], c: 0x2f83ff },
 };
 
 const KIND_GLYPH = { person: "🧑", shop: "🏪", device: "▣", atm: "🏧", laptop: "💻", phone: "📱", sign: "▦", bank: "🏦", "bank-s": "🏢", server: "🖥️", tower: "🗼", tower2: "🗼", hub: "⇄", safe: "🔒", book: "📕", desk: "🗂️" };
