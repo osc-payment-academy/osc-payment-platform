@@ -1,4 +1,6 @@
-# OSC Payment Academy — v4.0.0-rc.1.68
+# OSC Payment Academy — v4.0.0-rc.1.69
+
+Videos sin trabas (el Worker entrega los videos en flujo, aviso «Cargando…», modal ajustado, preparado para R2) y revisión de los 34 videos de Fundamentos: 1.7 y 4.3 corregidos (orden de pasos y sincronía). Ver RELEASE_NOTES_v4.0.0-rc.1.69.md.
 
 Bloque 4 de Fundamentos en video: las 34 lecciones del módulo tienen escena y video narrado. Ver RELEASE_NOTES_v4.0.0-rc.1.68.md.
 

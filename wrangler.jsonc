@@ -9,6 +9,9 @@
     "run_worker_first": true,
     "not_found_handling": "single-page-application"
   },
+  // rc.1.69 · FASE 2 (videos en R2): crear el bucket «osc-videos» en Cloudflare, subir los .mp4 y recién
+  // entonces quitar las dos barras del comienzo de la línea siguiente. Sin el bucket creado, el deploy falla.
+  // "r2_buckets": [{ "binding": "VIDEOS", "bucket_name": "osc-videos" }],
   "d1_databases": [
     {
       "binding": "DB",

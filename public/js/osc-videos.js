@@ -31,8 +31,8 @@ const OSC_VIDEOS = [
     src: "/media/videos/fundamentos-1-5.mp4", poster: "/media/videos/fundamentos-1-5-poster.jpg", subtitulos: null },
   { id: "fundamentos-1-6", grupo: "fundamentos", leccion: "1.6", titulo: "1.6 · Ecosistema ampliado: PSP, gateways, PayFacs, wallets, fintechs y switches", duracion: "2:56",
     src: "/media/videos/fundamentos-1-6.mp4", poster: "/media/videos/fundamentos-1-6-poster.jpg", subtitulos: null },
-  { id: "fundamentos-1-7", grupo: "fundamentos", leccion: "1.7", titulo: "1.7 · Flujo end-to-end: de la captura a la liquidación", duracion: "2:39",
-    src: "/media/videos/fundamentos-1-7.mp4", poster: "/media/videos/fundamentos-1-7-poster.jpg", subtitulos: null },
+  { id: "fundamentos-1-7", grupo: "fundamentos", leccion: "1.7", titulo: "1.7 · Flujo end-to-end: de la captura a la liquidación", duracion: "2:40",
+    src: "/media/videos/fundamentos-1-7.mp4?v=rc169", poster: "/media/videos/fundamentos-1-7-poster.jpg", subtitulos: null },
   { id: "fundamentos-2-1", grupo: "fundamentos", leccion: "2.1", titulo: "2.1 · Procesamiento emisor: saldos, límites y reglas", duracion: "2:42",
     src: "/media/videos/fundamentos-2-1.mp4", poster: "/media/videos/fundamentos-2-1-poster.jpg", subtitulos: null },
   { id: "fundamentos-2-2", grupo: "fundamentos", leccion: "2.2", titulo: "2.2 · Arquitectura de mensajería (ISO 8583)", duracion: "2:46",
@@ -72,7 +72,7 @@ const OSC_VIDEOS = [
   { id: "fundamentos-4-2", grupo: "fundamentos", leccion: "4.2", titulo: "4.2 · EMV (chip y PIN) y 3-D Secure 2", duracion: "2:38",
     src: "/media/videos/fundamentos-4-2.mp4", poster: "/media/videos/fundamentos-4-2-poster.jpg", subtitulos: null },
   { id: "fundamentos-4-3", grupo: "fundamentos", leccion: "4.3", titulo: "4.3 · Disputas y contracargos", duracion: "3:20",
-    src: "/media/videos/fundamentos-4-3.mp4", poster: "/media/videos/fundamentos-4-3-poster.jpg", subtitulos: null },
+    src: "/media/videos/fundamentos-4-3.mp4?v=rc169", poster: "/media/videos/fundamentos-4-3-poster.jpg", subtitulos: null },
   { id: "fundamentos-4-4", grupo: "fundamentos", leccion: "4.4", titulo: "4.4 · Tasas e intercambio", duracion: "2:28",
     src: "/media/videos/fundamentos-4-4.mp4", poster: "/media/videos/fundamentos-4-4-poster.jpg", subtitulos: null },
   { id: "fundamentos-4-5", grupo: "fundamentos", leccion: "4.5", titulo: "4.5 · HSM y administración de llaves criptográficas", duracion: "2:19",
@@ -96,15 +96,19 @@ const OSC_VIDEO_GROUPS = { pos: "Videos del POS", fundamentos: "Videos de Fundam
 .osc-video-btn:hover{background:#12355a}.osc-video-btn small{color:#9fd0ff;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase}.osc-video-btn b{font-size:.95rem}.osc-video-btn em{font-style:normal;color:#8fb0c6;font-size:.6rem}
 button.osc-video-list-btn.osc-video-list-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #2f6f9f;background:#0d2a44;color:#e6f2fb;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:1rem;font-weight:700;line-height:1.2;cursor:pointer;white-space:nowrap;margin:0}
 button.osc-video-list-btn.osc-video-list-btn:hover{background:#12355a}.osc-video-list-btn span{background:#2f83ff;border-radius:99px;padding:1px 7px;font-size:.72em}
-.osc-video-modal{position:fixed;inset:0;z-index:100001;background:#020913e6;display:grid;place-items:center;padding:20px}
-.osc-video-dialog{width:min(960px,100%);max-height:calc(100vh - 40px);overflow:auto;border:1px solid #2a5fa8;border-radius:16px;background:#06111d;padding:16px;box-shadow:0 30px 90px #000b;font-family:Inter,Segoe UI,Arial,sans-serif;color:#f5f8fc}
-.osc-video-dialog.playlist{width:min(1240px,100%)}
+.osc-video-modal{position:fixed;inset:0;z-index:100001;background:#020913e6;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:20px}
+.osc-video-dialog{width:min(960px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;border:1px solid #2a5fa8;border-radius:16px;background:#06111d;padding:16px;box-shadow:0 30px 90px #000b;font-family:Inter,Segoe UI,Arial,sans-serif;color:#f5f8fc}
+.osc-video-dialog.playlist{width:min(1240px,calc(100vw - 40px))}
 .osc-video-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.osc-video-head h2{margin:0;font-size:1rem}.osc-video-head p{margin:3px 0 0;color:#9dafc2;font-size:.7rem}
 .osc-video-close{border:1px solid #2d699b;background:#123d62;color:#fff;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:1rem;flex:0 0 auto}
 .osc-video-dialog video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
 .osc-video-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:.72rem;color:#c0cedc;flex-wrap:wrap}
 .osc-video-foot label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}.osc-video-err{color:#f0d36b}
-.osc-video-body{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+.osc-video-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}.osc-video-body>div{min-width:0}
+/* rc.1.69 · Aviso de carga cuando el video espera datos */
+.osc-video-stage{position:relative}.osc-video-wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#020913d9;border:1px solid #2a5fa8;color:#e6f2fb;font-size:.8rem;pointer-events:none}
+.osc-video-wait[hidden]{display:none}.osc-video-wait i{width:16px;height:16px;border:2px solid #2f83ff55;border-top-color:#2f83ff;border-radius:50%;animation:oscVidSpin .8s linear infinite}
+@keyframes oscVidSpin{to{transform:rotate(360deg)}}
 .osc-video-items{display:flex;flex-direction:column;gap:8px}
 .osc-video-item{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:7px;border:1px solid #173149;border-radius:10px;background:#0b1827;color:#f5f8fc;cursor:pointer;text-align:left;font:inherit}
 .osc-video-item:hover{border-color:#2f6f9f}.osc-video-item.on{border-color:#2f83ff;background:#0d2a44}
@@ -119,8 +123,23 @@ button.osc-video-list-btn.osc-video-list-btn:hover{background:#12355a}.osc-video
   const getState = () => stateCache || (stateCache = fetch("/api/videos/state", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
 
   function videoTag(v) {
-    return `<video controls playsinline preload="metadata" controlslist="nodownload" poster="${v.poster}">
-      <source src="${v.src}" type="video/mp4">${v.subtitulos ? `<track kind="subtitles" srclang="es" label="Español" src="${v.subtitulos}" default>` : ""}</video>`;
+    return `<div class="osc-video-stage"><video controls playsinline preload="metadata" controlslist="nodownload" poster="${v.poster}">
+      <source src="${v.src}" type="video/mp4">${v.subtitulos ? `<track kind="subtitles" srclang="es" label="Español" src="${v.subtitulos}" default>` : ""}</video>
+      <div class="osc-video-wait" hidden role="status"><i></i>Cargando…</div></div>`;
+  }
+  // rc.1.69 · Muestra «Cargando…» si el video se detiene a esperar datos (con demora para no parpadear).
+  function loading(m, video) {
+    const box = m.querySelector(".osc-video-wait");
+    if (!box) return;
+    let t = null;
+    const hide = () => { clearTimeout(t); t = null; box.hidden = true; };
+    const wait = () => {
+      if (video.paused || video.ended || t) return;
+      t = setTimeout(() => { t = null; if (!video.paused && video.readyState < 3) box.hidden = false; }, 400);
+    };
+    video.addEventListener("waiting", wait);
+    video.addEventListener("stalled", () => { if (video.readyState < 3) wait(); });
+    ["playing", "canplay", "canplaythrough", "pause", "ended", "error", "emptied"].forEach((ev) => video.addEventListener(ev, hide));
   }
   function track(video, getV, onDone) {
     const sent = {};
@@ -161,7 +180,7 @@ button.osc-video-list-btn.osc-video-list-btn:hover{background:#12355a}.osc-video
       <span class="osc-video-msg">Lo podés volver a ver desde el botón del inicio.</span></div></div>`;
     document.body.appendChild(m);
     const video = m.querySelector("video");
-    track(video, () => v); errorHandler(m, video);
+    track(video, () => v); errorHandler(m, video); loading(m, video);
     const dont = m.querySelector(".osc-video-dont");
     if (dont) dont.addEventListener("change", () => post(v.id, dont.checked ? "dont_show" : "show_again"));
     let off = () => {};
@@ -200,7 +219,7 @@ button.osc-video-list-btn.osc-video-list-btn:hover{background:#12355a}.osc-video
     m.querySelectorAll(".osc-video-item").forEach((b) => (b.onclick = () => show(vids.find((x) => x.id === b.dataset.id), true)));
     track(video, () => cur, (v) => mark(v.id));
     video.addEventListener("ended", () => { const i = vids.indexOf(cur); if (i < vids.length - 1) show(vids[i + 1], true); });
-    errorHandler(m, video);
+    errorHandler(m, video); loading(m, video);
     getState().then((d) => { if (d && d.views) vids.forEach((v) => { if (d.views[v.id] && d.views[v.id].watched90) mark(v.id); }); });
     video.setAttribute("data-cur", cur.id);
     show(cur, false);

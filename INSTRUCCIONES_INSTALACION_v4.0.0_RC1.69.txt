@@ -1,0 +1,34 @@
+OSC Payment Academy · v4.0.0-rc.1.69 · Videos sin trabas + revisión de los 34 videos
+=====================================================================================
+
+Sobre rc.1.68 (ya subida). REEMPLAZA a la primera entrega de rc.1.69 (no instalarla: esta la incluye).
+Total ~19 MB, en 2 tandas.
+
+FASE 1 · SUBIR A GITHUB (Upload files) · EN ORDEN, UN COMMIT POR TANDA
+  Descomprimir cada zip, entrar a la carpeta «rc.1.69-tanda-N» y arrastrar su contenido a GitHub.
+  Subir las carpetas descomprimidas, nunca el .zip.
+  Tanda 1: videos corregidos 1.7 y 4.3 (public/media/videos/, reemplazan a los actuales)
+  Tanda 2: código (src, public/js, public/*.html, wrangler.jsonc) + README, package.json, notas  ← SIEMPRE LA ÚLTIMA
+
+SIN MIGRACIÓN · SIN HABILITACIONES NUEVAS
+
+PRUEBA RÁPIDA (después del deploy; la primera vez, Ctrl + F5)
+  - Fundamentos y Arquitectura → «🎬 Videos de Fundamentos 34» → 1.1: arranca enseguida y no se congela.
+  - 1.7 (ahora 2:40): el paso «En cada tramo puede haber excepciones…» aparece ANTES de «Decisiones para Tecnología».
+  - 4.3: al llegar a Decisiones, cada tarjeta aparece cuando la voz la lee.
+  - Adelantar y retroceder funciona. Con conexión muy lenta aparece «Cargando…».
+  - Pedirle al alumno que se trababa que lo pruebe de nuevo.
+
+FASE 2 · VIDEOS EN R2 (recomendado, desde el panel de Cloudflare, sin consola)
+  1. Cloudflare → R2 Object Storage → Create bucket → nombre: osc-videos
+     (si es la primera vez, Cloudflare puede pedir activar R2; tiene capa gratuita).
+  2. Entrar al bucket → Upload → arrastrar los 39 archivos .mp4 de public/media/videos/
+     (incluidos los nuevos 1.7 y 4.3; solo los .mp4, los -poster.jpg quedan en GitHub).
+  3. En GitHub, editar wrangler.jsonc: en la línea que empieza con  // "r2_buckets"
+     borrar las dos barras del comienzo y hacer commit. IMPORTANTE: recién después del paso 1.
+  4. Probar como en la Fase 1.
+
+FASE 3 · ALIVIANAR EL REPO (solo después de probar la Fase 2)
+  Borrar de GitHub los .mp4 de public/media/videos/ (dejar los -poster.jpg).
+  El ZIP del repo pasa de ~320 MB a pocos MB.
+  Al reemplazar un video en el futuro: subirlo a R2 con el mismo nombre y cambiar su «?v=» en js/osc-videos.js.

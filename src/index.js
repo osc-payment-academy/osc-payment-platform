@@ -38,6 +38,95 @@ const MODULE_DAY={course_iso8583:1,pos:1,parser:1,constructor:1,atm:2,ecommerce:
 const ADMIN_ONLY_PAGES=new Set(['documentacion.html','research.html']);
 // rc.1.61 · Videos de ayuda (rc.1.64: + Fundamentos). Debe coincidir con OSC_VIDEOS de public/js/osc-videos.js.
 const VIDEO_IDS={plataforma:'Recorrido de la plataforma','pos-pantalla':'POS · La pantalla del POS','pos-credito-chip':'POS · Compra de crédito con chip','pos-credito-chip-rechazada':'POS · Compra de crédito con chip rechazada','pos-qr':'POS · Compra con QR','fundamentos-1-1':'Fundamentos · 1.1 Los actores de un pago con tarjeta','fundamentos-1-2':'Fundamentos · 1.2 Modelo de 3 partes vs 4 partes','fundamentos-1-3':'Fundamentos · 1.3 Ciclo de vida: autorización, compensación y liquidación','fundamentos-1-4':'Fundamentos · 1.4 Cómo funcionan las redes Visa y Mastercard','fundamentos-1-5':'Fundamentos · 1.5 Tipos de transacción: presente y no presente','fundamentos-1-6':'Fundamentos · 1.6 Ecosistema ampliado: PSP, gateways, PayFacs, wallets, fintechs y switches','fundamentos-1-7':'Fundamentos · 1.7 Flujo end-to-end: de la captura a la liquidación','fundamentos-2-1':'Fundamentos · 2.1 Procesamiento emisor: saldos, límites y reglas','fundamentos-2-2':'Fundamentos · 2.2 Arquitectura de mensajería (ISO 8583)','fundamentos-2-3':'Fundamentos · 2.3 Tokenización y billeteras digitales','fundamentos-2-4':'Fundamentos · 2.4 Motores de riesgo y prevención','fundamentos-2-5':'Fundamentos · 2.5 Ciclo de vida de una tarjeta','fundamentos-2-6':'Fundamentos · 2.6 Arquitectura funcional del core de tarjetas','fundamentos-2-7':'Fundamentos · 2.7 Procesamiento batch vs tiempo real','fundamentos-2-8':'Fundamentos · 2.8 Modelos de integración: APIs, mensajería y archivos','fundamentos-3-1':'Fundamentos · 3.1 Onboarding de comercios','fundamentos-3-2':'Fundamentos · 3.2 Terminales y canales: POS, mPOS, NFC','fundamentos-3-3':'Fundamentos · 3.3 Enrutamiento de transacciones y smart routing','fundamentos-3-4':'Fundamentos · 3.4 Procesamiento por API (e-commerce) y recurrentes','fundamentos-3-5':'Fundamentos · 3.5 Payment Facilitators (PayFac) y PSPs','fundamentos-3-6':'Fundamentos · 3.6 Procesamiento nacional e internacional','fundamentos-3-7':'Fundamentos · 3.7 Pagos QR y wallets digitales','fundamentos-3-8':'Fundamentos · 3.8 Marketplaces y split payments','fundamentos-3-9':'Fundamentos · 3.9 Arquitectura omnicanal de aceptación','fundamentos-4-1':'Fundamentos · 4.1 PCI DSS y cifrado de extremo a extremo','fundamentos-4-2':'Fundamentos · 4.2 EMV (chip y PIN) y 3-D Secure 2','fundamentos-4-3':'Fundamentos · 4.3 Disputas y contracargos','fundamentos-4-4':'Fundamentos · 4.4 Tasas e intercambio','fundamentos-4-5':'Fundamentos · 4.5 HSM y administración de llaves criptográficas','fundamentos-4-6':'Fundamentos · 4.6 PCI PIN Security y protección de información sensible','fundamentos-4-7':'Fundamentos · 4.7 Principales tipologías de fraude','fundamentos-4-8':'Fundamentos · 4.8 Interpretación de mensajes ISO 8583 y troubleshooting','fundamentos-4-9':'Fundamentos · 4.9 Compensación y liquidación desde la tecnología','fundamentos-4-10':'Fundamentos · 4.10 Certificaciones y homologaciones'};
+// rc.1.69 · Videos sin trabas. Antes, cada pedido con Range cargaba el .mp4 entero en memoria antes de
+// responder (el reproductor se congelaba y varios alumnos a la vez se trababan). Ahora se responde en flujo:
+// desde R2 si existe el binding VIDEOS y el objeto está subido; si no, desde los assets recortando el flujo.
+const VIDEO_CACHE='private, max-age=86400';
+function parseRange(header,size){
+  const m=/^bytes=(\d*)-(\d*)$/.exec(String(header||'').trim());
+  if(!m||(m[1]===''&&m[2]===''))return null;
+  let start,end;
+  if(m[1]===''){const n=Number(m[2]);if(!(n>0))return null;start=Math.max(0,size-n);end=size-1;}
+  else{start=Number(m[1]);end=m[2]===''?size-1:Math.min(Number(m[2]),size-1);}
+  if(!Number.isFinite(start)||!Number.isFinite(end)||start>end||start>=size)return null;
+  return {start,end};
+}
+// Devuelve solo los bytes [start, start+length) de un flujo, sin cargarlo en memoria, y corta el origen al terminar.
+function sliceStream(body,start,length){
+  const reader=body.getReader();let skip=start,left=length;
+  return new ReadableStream({
+    async pull(ctl){
+      while(true){
+        if(left<=0){ctl.close();reader.cancel().catch(()=>{});return;}
+        const {done,value}=await reader.read();
+        if(done){ctl.close();return;}
+        if(skip>=value.byteLength){skip-=value.byteLength;continue;}
+        const part=value.subarray(skip,Math.min(value.byteLength,skip+left));
+        skip=0;left-=part.byteLength;ctl.enqueue(part);return;
+      }
+    },
+    cancel(reason){return reader.cancel(reason);}
+  });
+}
+async function serveVideoFromR2(request,env,key,baseHeaders){
+  if(!env.VIDEOS||!/\.mp4$/i.test(key))return null;
+  const h=new Headers(baseHeaders);h.set('content-type','video/mp4');
+  if(request.method==='HEAD'){
+    const meta=await env.VIDEOS.head(key);if(!meta)return null;
+    h.set('content-length',String(meta.size));h.set('etag',meta.httpEtag);
+    return new Response(null,{status:200,headers:h});
+  }
+  const range=request.headers.get('range');
+  if(range){
+    const meta=await env.VIDEOS.head(key);if(!meta)return null;
+    const r=parseRange(range,meta.size);
+    if(!r){h.set('content-range',`bytes */${meta.size}`);return new Response(null,{status:416,headers:h});}
+    const obj=await env.VIDEOS.get(key,{range:{offset:r.start,length:r.end-r.start+1}});if(!obj)return null;
+    h.set('etag',obj.httpEtag);h.set('content-range',`bytes ${r.start}-${r.end}/${meta.size}`);h.set('content-length',String(r.end-r.start+1));
+    return new Response(obj.body,{status:206,headers:h});
+  }
+  const obj=await env.VIDEOS.get(key);if(!obj)return null;
+  h.set('etag',obj.httpEtag);h.set('content-length',String(obj.size));
+  return new Response(obj.body,{status:200,headers:h});
+}
+// Los assets no informan el tamaño al Worker (no hay Content-Length), y el 206 necesita el total.
+// Se mide una sola vez por versión del archivo (ETag), sin cargarlo en memoria, y se recuerda en memoria
+// y en la caché de Cloudflare del datacenter. Si se reemplaza un video, cambia el ETag y se vuelve a medir.
+const VIDEO_SIZE_MEMO=new Map();
+async function assetSize(env,url,etag,ctx){
+  const id=url.pathname+'#'+(etag||'');
+  if(VIDEO_SIZE_MEMO.has(id))return VIDEO_SIZE_MEMO.get(id);
+  const cacheKey=new Request('https://osc-video-size.internal'+url.pathname+'?v='+encodeURIComponent(etag||''));
+  const cache=(typeof caches!=='undefined'&&caches.default)||null;
+  if(cache&&etag){try{const hit=await cache.match(cacheKey);if(hit){const n=Number(await hit.text());if(n>0){VIDEO_SIZE_MEMO.set(id,n);return n;}}}catch(e){}}
+  const full=await env.ASSETS.fetch(new Request(url.toString(),{method:'GET'}));
+  if(full.status!==200||!full.body)return 0;
+  let n=Number(full.headers.get('content-length'));
+  if(n>0)full.body.cancel().catch(()=>{});
+  else{n=0;const rd=full.body.getReader();while(true){const {done,value}=await rd.read();if(done)break;n+=value.byteLength;}}
+  if(n>0){
+    VIDEO_SIZE_MEMO.set(id,n);
+    if(cache&&etag){const put=cache.put(cacheKey,new Response(String(n),{headers:{'cache-control':'public, max-age=31536000'}})).catch(()=>{});if(ctx&&ctx.waitUntil)ctx.waitUntil(put);}
+  }
+  return n;
+}
+async function serveVideoFromAssets(request,env,baseHeaders,ctx){
+  // Si los assets ya responden 206 por su cuenta, se usa tal cual; si devuelven el archivo completo, se recorta en flujo.
+  const response=await env.ASSETS.fetch(request);
+  const headers=new Headers(response.headers);
+  for(const [k,v] of Object.entries(baseHeaders))headers.set(k,v);
+  if(response.status===206)return new Response(response.body,{status:206,headers});
+  const range=request.headers.get('range');
+  if(response.status!==200||!range||request.method!=='GET'||!/\.(mp4|webm)$/i.test(new URL(request.url).pathname))
+    return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+  let size=Number(response.headers.get('content-length'));
+  if(!(size>0))size=await assetSize(env,new URL(request.url),response.headers.get('etag'),ctx);
+  if(!(size>0))return new Response(response.body,{status:200,headers}); // sin tamaño: archivo completo en flujo
+  const r=parseRange(range,size);
+  if(!r){response.body&&response.body.cancel().catch(()=>{});headers.set('content-range',`bytes */${size}`);headers.delete('content-length');return new Response(null,{status:416,headers});}
+  headers.set('content-range',`bytes ${r.start}-${r.end}/${size}`);headers.set('content-length',String(r.end-r.start+1));
+  return new Response(sliceStream(response.body,r.start,r.end-r.start+1),{status:206,headers});
+}
 const ACTIVITY_PAGES={'index.html':'dashboard','account.html':'cuenta','authorization-analytics.html':'analisis_diario','monitoreo-vivo.html':'monitoreo_vivo','evaluacion.html':'evaluaciones'};
 const TUTOR_MODULES=['course_iso8583','pos','atm','constructor','wallet','ecommerce'];
 const TUTOR_SEED=[
@@ -1619,28 +1708,18 @@ export default {async fetch(request,env,ctx){
     return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
   }
   // rc.1.61 · Videos de ayuda: solo con sesión iniciada. Soporta Range (206) para adelantar/retroceder.
+  // rc.1.69 · En flujo (R2 o assets), sin cargar el archivo en memoria; el navegador guarda lo ya visto.
   if(/^\/+media\/+videos\//i.test(path)){
     const user=await currentUser(request,env);
     const deny={'cache-control':'no-store','x-robots-tag':'noindex, nofollow'};
     if(!user)return new Response('Iniciá sesión para ver el video.',{status:401,headers:{...deny,'content-type':'text/plain; charset=utf-8'}});
-    const response=await env.ASSETS.fetch(request);
-    const headers=new Headers(response.headers);
-    headers.set('cache-control','private, no-store');
-    headers.set('x-robots-tag','noindex, nofollow');
-    headers.set('accept-ranges','bytes');
-    const range=request.headers.get('range');
-    if(response.status===200&&range&&request.method==='GET'){
-      const m=/^bytes=(\d*)-(\d*)$/.exec(range.trim());
-      const buf=await response.arrayBuffer(),size=buf.byteLength;
-      let start=m&&m[1]!==''?Number(m[1]):NaN,end=m&&m[2]!==''?Number(m[2]):NaN;
-      if(m&&m[1]===''&&m[2]!==''){start=Math.max(0,size-Number(m[2]));end=size-1;}
-      if(!Number.isFinite(end)||end>=size)end=size-1;
-      if(!m||!Number.isFinite(start)||start>end||start>=size){headers.set('content-range',`bytes */${size}`);headers.delete('content-length');return new Response(null,{status:416,headers});}
-      headers.set('content-range',`bytes ${start}-${end}/${size}`);
-      headers.set('content-length',String(end-start+1));
-      return new Response(buf.slice(start,end+1),{status:206,headers});
+    const base={'cache-control':VIDEO_CACHE,'x-robots-tag':'noindex, nofollow','accept-ranges':'bytes'};
+    const key=decodeURIComponent(path.replace(/^\/+media\/+videos\/+/i,''));
+    if(!key.includes('/')){
+      try{const r2=await serveVideoFromR2(request,env,key,base);if(r2)return r2;}
+      catch(e){console.error('R2 video',key,e&&e.message);}
     }
-    return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+    return serveVideoFromAssets(request,env,base,ctx);
   }
   if(path==='/'||path==='/index.html'){
     const visitor=await currentUser(request,env);
